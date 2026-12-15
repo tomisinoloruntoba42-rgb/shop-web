@@ -87,7 +87,13 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="container site-footer__inner">
           <span className="site-footer__name">{STORE_NAME}</span>
-          <span>&copy; {new Date().getFullYear()} {STORE_NAME}. Payments are handled securely by Paystack.</span>
+          <nav className="site-footer__links" aria-label="Information">
+            <Link to="/delivery-returns">Delivery and returns</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/contact">Contact</Link>
+          </nav>
+          <span className="site-footer__note">&copy; {new Date().getFullYear()} {STORE_NAME}. Payments are handled securely by Paystack.</span>
         </div>
       </footer>
     </>

@@ -20,6 +20,10 @@ import Orders from './pages/Orders';
 import OrderDetail from './pages/OrderDetail';
 import Addresses from './pages/Addresses';
 import NotFound from './pages/NotFound';
+import DeliveryReturns from './pages/info/DeliveryReturns';
+import Terms from './pages/info/Terms';
+import Privacy from './pages/info/Privacy';
+import Contact from './pages/info/Contact';
 
 export default function App() {
   return (
@@ -46,6 +50,10 @@ export default function App() {
             <Route path="users" element={<RequireRole roles={MANAGERS}><AdminUsers /></RequireRole>} />
             <Route path="activity" element={<RequireRole roles={['SUPER_ADMIN']}><AdminActivity /></RequireRole>} />
           </Route>
+          <Route path="delivery-returns" element={<DeliveryReturns />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

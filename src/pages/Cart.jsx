@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useLiveCart } from '../lib/useLiveCart';
 import { formatNaira } from '../lib/format';
+import { DELIVERY_NOTE } from '../lib/config';
 import ProductImage from '../components/ProductImage';
 import QtyInput from '../components/QtyInput';
 
@@ -48,7 +49,7 @@ export default function Cart() {
         <aside className="summary" aria-label="Order summary">
           <h2 className="summary__title">Summary</h2>
           <p className="summary__row"><span>Total</span><strong>{loading ? '…' : formatNaira(total)}</strong></p>
-          <p className="muted summary__note">Prices are confirmed again at checkout.</p>
+          <p className="muted summary__note">Prices are confirmed again at checkout. {DELIVERY_NOTE}</p>
           <button type="button" className="btn btn--lg" disabled={loading || hasProblem} onClick={() => navigate('/checkout')}>
             Go to checkout
           </button>

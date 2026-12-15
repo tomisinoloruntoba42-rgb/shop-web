@@ -4,6 +4,7 @@ import { api, errorMessage } from '../lib/api';
 import { useFetch } from '../lib/useFetch';
 import { useLiveCart } from '../lib/useLiveCart';
 import { formatNaira } from '../lib/format';
+import { DELIVERY_NOTE } from '../lib/config';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { ErrorState, Loading } from '../components/StateMessage';
@@ -133,7 +134,8 @@ export default function Checkout() {
           <button type="submit" className="btn btn--lg" disabled={busy || cartLoading || hasProblem}>
             {busy ? 'Taking you to payment…' : `Pay ${cartLoading ? '' : formatNaira(total)}`}
           </button>
-          <p className="muted summary__note">You will pay securely on Paystack.</p>
+          <p className="muted summary__note">{DELIVERY_NOTE}</p>
+          <p className="muted summary__note">You will pay securely on Paystack. By paying you agree to our <Link to="/terms">Terms</Link> and <Link to="/delivery-returns">Delivery and returns</Link>.</p>
         </aside>
       </form>
     </div>

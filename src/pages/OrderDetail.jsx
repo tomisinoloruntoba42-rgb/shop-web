@@ -83,7 +83,7 @@ export default function OrderDetail() {
         <p className="notice notice--warn" role="status">We haven’t received your payment yet. If you paid, check back in a minute.</p>
       )}
 
-      <p className="order-status"><StatusPill status={order.status} /></p>
+      <p className="order-status"><StatusPill status={order.status} /> <span className="muted order-ref">Order reference {order.id.slice(-8).toUpperCase()}</span></p>
 
       <ul className="summary__lines order-items">
         {order.items.map((item) => (
