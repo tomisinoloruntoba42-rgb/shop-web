@@ -63,10 +63,39 @@ export default function Catalog() {
     : 'Any price';
 
   return (
-    <div>
+    <div className={`catalog${q ? ' catalog--search' : ' catalog--storefront'}`}>
+      {!q && (
+        <section className="storefront-hero" aria-labelledby="storefront-title">
+          <div className="storefront-hero__copy">
+            <p className="storefront-hero__eyebrow">FLOWER HOUSE <span>·</span> MADE TO MAKE YOU SMILE</p>
+            <h1 id="storefront-title">A little joy,<br /><em>in full bloom.</em></h1>
+            <p className="storefront-hero__intro">Thoughtful flowers for the people, places, and moments you love.</p>
+            <a className="btn btn--hero" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
+          </div>
+          <div className="storefront-hero__art" aria-hidden="true">
+            <svg viewBox="0 0 400 360" role="presentation">
+              <path d="M201 166c-6 69 2 123 0 174" fill="none" stroke="#C9D7BB" strokeWidth="8" strokeLinecap="round" />
+              <path d="M199 272c-54-8-74-37-79-70 43 2 73 24 79 70Z" fill="#AFC59D" />
+              <path d="M202 310c49-9 68-35 77-66-43 1-71 21-77 66Z" fill="#89A67E" />
+              <ellipse cx="201" cy="97" rx="31" ry="59" fill="#F4B8A7" />
+              <ellipse cx="201" cy="97" rx="31" ry="59" fill="#EFA893" transform="rotate(60 201 137)" />
+              <ellipse cx="201" cy="97" rx="31" ry="59" fill="#F6C5A3" transform="rotate(120 201 137)" />
+              <ellipse cx="201" cy="97" rx="31" ry="59" fill="#EFA893" transform="rotate(180 201 137)" />
+              <ellipse cx="201" cy="97" rx="31" ry="59" fill="#F4B8A7" transform="rotate(240 201 137)" />
+              <ellipse cx="201" cy="97" rx="31" ry="59" fill="#F6C5A3" transform="rotate(300 201 137)" />
+              <circle cx="201" cy="137" r="25" fill="#E7B75E" />
+              <circle cx="193" cy="131" r="3" fill="#FFF1C8" />
+              <circle cx="207" cy="143" r="3" fill="#FFF1C8" />
+            </svg>
+            <span className="storefront-hero__stamp">A FRESH<br />KIND OF<br />HAPPY</span>
+          </div>
+        </section>
+      )}
       <div className="catalog__head">
         <div>
-          <h1 id="catalog-title" className="page-title">{q ? `Results for “${q}”` : 'All products'}</h1>
+          {q
+            ? <h1 id="catalog-title" className="page-title">Results for “{q}”</h1>
+            : <h2 id="catalog-title" className="page-title">Shop the collection</h2>}
           {products.data && <p className="muted catalog__count">{products.data.total} {products.data.total === 1 ? 'product' : 'products'}</p>}
         </div>
         <label className="sort">
@@ -107,7 +136,7 @@ export default function Catalog() {
         </details>
       </div>
 
-      <section aria-labelledby="catalog-title">
+      <section id="collection" aria-labelledby="catalog-title">
         {products.error && <ErrorState error={products.error} onRetry={products.reload} />}
         {products.loading && list.length === 0 && !products.error && <Loading label="Loading products…" />}
 
