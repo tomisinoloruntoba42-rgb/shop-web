@@ -395,6 +395,7 @@ textarea { resize: vertical; }
 .address-card__actions { display: flex; gap: 1rem; }
 
 .auth { margin-top: 1.5rem; }
+.auth__forgot { display: flex; justify-content: flex-end; width: 100%; margin-top: -0.5rem; font-size: 0.95rem; }
 
 /* ===== Admin ===== */
 .admin-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 2px solid var(--mist); margin-bottom: 1.5rem; }

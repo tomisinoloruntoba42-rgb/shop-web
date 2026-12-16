@@ -31,6 +31,7 @@ export default function Auth({ mode }) {
   }
 
   const other = `${isRegister ? '/login' : '/register'}${next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`;
+  const forgot = `/forgot-password${next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`;
 
   return (
     <div className="narrow auth">
@@ -51,6 +52,7 @@ export default function Auth({ mode }) {
           <input id="password" name="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} required minLength={isRegister ? 8 : 1} />
           {isRegister && <span className="field__hint">At least 8 characters.</span>}
         </div>
+        {!isRegister && <div className="auth__forgot"><Link to={forgot}>Forgot your password?</Link></div>}
         {error && <p className="notice notice--error" role="alert">{error}</p>}
         <button type="submit" className="btn btn--lg" disabled={busy}>
           {busy ? 'Please wait…' : isRegister ? 'Create account' : 'Log in'}

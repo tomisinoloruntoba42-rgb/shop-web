@@ -12,7 +12,7 @@ The customer storefront for your shop API (React + Vite).
 - Browse, search, filter by category and price, sort
 - Product page with reviews (buyers can post one)
 - Cart saved on this device, with prices and stock rechecked against the server
-- Sign up and log in
+- Sign up, log in and recover passwords through one-time emailed reset links
 - Checkout with saved addresses, paying through Paystack
 - Order history, order tracking and cancelling unpaid orders
 - Address book
