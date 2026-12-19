@@ -162,6 +162,14 @@ input[type="number"], input[type="search"], input:not([type]), select, textarea 
   background: var(--white); color: var(--ink); font: inherit;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--forest); outline: 3px solid rgba(242, 179, 26, 0.55); outline-offset: 0; }
+.password-input { position: relative; }
+.password-input input { padding-right: 4.5rem; }
+.password-input__toggle {
+  position: absolute; top: 50%; right: 0.85rem; transform: translateY(-50%);
+  border: 0; padding: 0.2rem; background: transparent; color: var(--forest);
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+}
+.password-input__toggle:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 textarea { resize: vertical; }
 
 /* ===== Messages ===== */

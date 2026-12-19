@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, errorMessage } from '../lib/api';
+import PasswordInput from '../components/PasswordInput';
 
 export default function ResetPassword() {
   const [params] = useSearchParams();
@@ -49,12 +50,12 @@ export default function ResetPassword() {
           <p className="muted">Choose a new password for your account.</p>
           <div className="field">
             <label htmlFor="new-password">New password</label>
-            <input id="new-password" name="password" type="password" autoComplete="new-password" required minLength="8" maxLength="100" />
+            <PasswordInput id="new-password" name="password" autoComplete="new-password" required minLength="8" maxLength="100" />
             <span className="field__hint">Use 8–100 characters.</span>
           </div>
           <div className="field">
             <label htmlFor="confirm-password">Confirm new password</label>
-            <input id="confirm-password" name="confirm-password" type="password" autoComplete="new-password" required minLength="8" maxLength="100" />
+            <PasswordInput id="confirm-password" name="confirm-password" autoComplete="new-password" required minLength="8" maxLength="100" />
           </div>
           {error && <p className="notice notice--error" role="alert">{error}</p>}
           <button type="submit" className="btn btn--lg" disabled={busy}>

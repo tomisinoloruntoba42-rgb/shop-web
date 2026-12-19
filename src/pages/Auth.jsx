@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { errorMessage } from '../lib/api';
 import { safeNext } from '../lib/format';
+import PasswordInput from '../components/PasswordInput';
 
 export default function Auth({ mode }) {
   const isRegister = mode === 'register';
@@ -49,7 +50,7 @@ export default function Auth({ mode }) {
         </div>
         <div className="field">
           <label htmlFor="password">Password</label>
-          <input id="password" name="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} required minLength={isRegister ? 8 : 1} />
+          <PasswordInput id="password" name="password" autoComplete={isRegister ? 'new-password' : 'current-password'} required minLength={isRegister ? 8 : 1} />
           {isRegister && <span className="field__hint">At least 8 characters.</span>}
         </div>
         {!isRegister && <div className="auth__forgot"><Link to={forgot}>Forgot your password?</Link></div>}
